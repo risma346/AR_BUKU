@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>AR Buku Interaktif</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+
+  <style>
+    body {
+      margin: 0;
+      background: #e5e7eb;
+      font-family: system-ui, sans-serif;
+    }
+
+    #app {
+      width: 360px;
+      height: 640px;
+      margin: 20px auto;
+      background: #000;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    #header {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 48px;
+      text-align: center;
+      line-height: 48px;
+      color: white;
+      font-weight: 600;
+      background: rgba(0,0,0,0.6);
+      z-index: 10;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    #ui {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      background: white;
+    }
+
+    #hint {
+      position: absolute;
+      top: 55%;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      font-size: 14px;
+      opacity: 0.8;
+      z-index: 9;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div id="header">AR BUKU INTERAKTIF</div>
+    <div id="canvas-container"></div>
+    <div id="hint">Tap layar untuk menampilkan buku</div>
+
+    <div id="ui">
+      <button onclick="selectModel('novel')">NOVEL</button>
+      <button onclick="selectModel('komik')">KOMIK</button>
+      <button onclick="rotateObject()">PUTAR</button>
+    </div>
+  </div>
+
+  <!-- Library -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.3/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.3/lib/addons/p5.sound.min.js"></script>
+
+  <!-- Logic -->
+  <script src="sketch.js"></script>
+</body>
+</html>
